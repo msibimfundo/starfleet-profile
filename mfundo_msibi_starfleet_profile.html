@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Science Officer Mfundo Msibi - Starfleet Discovery Profile</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(circle at top, #0a0a2a, #000010 70%);
+      color: #e0f7ff;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: rgba(0, 50, 100, 0.4);
+      box-shadow: 0 0 20px rgba(0, 150, 255, 0.5);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #00aaff;
+      text-shadow: 0 0 15px #0099ff;
+    }
+
+    .profile-image {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .profile-image img {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      border: 3px solid #00aaff;
+      box-shadow: 0 0 25px rgba(0, 170, 255, 0.8);
+      object-fit: cover;
+    }
+
+    .info {
+      max-width: 700px;
+      margin: 40px auto;
+      background: rgba(0, 20, 50, 0.5);
+      border: 1px solid rgba(0, 170, 255, 0.3);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 0 20px rgba(0, 170, 255, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .info h2 {
+      color: #00ffff;
+      margin-bottom: 1rem;
+    }
+
+    .info p {
+      line-height: 1.8;
+      color: #d0f0ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 50px;
+      color: #66ccff;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #00aaff;
+      border-radius: 30px;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 0 15px rgba(0, 170, 255, 0.7);
+      animation: pulse 3s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 15px rgba(0, 170, 255, 0.7); }
+      50% { box-shadow: 0 0 35px rgba(0, 255, 255, 1); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Lt. Cmdr. Mfundo Msibi</h1>
+    <div class="badge">Science Officer – U.S.S. Discovery (32nd Century)</div>
+  </header>
+
+  <div class="profile-image">
+    <img src="mfundo-msibi.jpg" alt="Science Officer Mfundo Msibi" />
+  </div>
+
+  <section class="info">
+    <h2>About</h2>
+    <p>
+      Lieutenant Commander Mfundo Msibi serves as a Science Officer aboard the U.S.S. Discovery. A dedicated explorer of subspace phenomena and temporal anomalies, he embodies the ideals of the Federation — curiosity, integrity, and innovation.
+    </p>
+
+    <h2>Specializations</h2>
+    <p>
+      • Quantum Astrophysics<br>
+      • Temporal Mechanics<br>
+      • Xenobiology<br>
+      • Advanced Starship Systems Analysis
+    </p>
+
+    <h2>Mission Log</h2>
+    <p>
+      “The universe continues to expand beyond understanding. Every new discovery reminds us that knowledge is infinite — and so is hope.”
+    </p>
+  </section>
+
+  <footer>
+    Starfleet Command © 3189 – United Federation of Planets
+  </footer>
+
+  <script>
+    // Subtle glow animation for name
+    const name = document.querySelector('h1');
+    setInterval(() => {
+      name.style.textShadow = `0 0 ${Math.random() * 20 + 10}px #00ffff`;
+    }, 1000);
+  </script>
+</body>
+</html>

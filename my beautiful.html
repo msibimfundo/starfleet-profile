@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mfundo Msibi — Starfleet Science Officer (32nd Century)</title>
+  <style>
+    :root{
+      --bg:#071026; /* deep-space blue */
+      --panel:#071a2b;
+      --accent:#0bb6b8; /* teal science color */
+      --accent-2:#7be3ff;
+      --muted:#9fb6c6;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+    }
+
+    html,body{height:100%;margin:0;background:radial-gradient(1200px 600px at 10% 10%, rgba(11,182,184,0.08), transparent), linear-gradient(180deg,#031129 0%, #031822 60%);color:#dfeff3}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:48px}
+
+    .card{
+      width:980px;max-width:96%;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(6px);border-radius:var(--radius);box-shadow:0 8px 40px rgba(2,6,12,0.65);overflow:hidden;display:grid;grid-template-columns:360px 1fr;gap:0}
+
+    /* left panel */
+    .left{background:linear-gradient(180deg, rgba(11,182,184,0.05), transparent);padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:20px}
+    .avatar{
+      width:220px;height:220px;border-radius:20px;overflow:hidden;border:4px solid rgba(11,182,184,0.12);display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#012530,#01343a);position:relative}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .insignia{position:absolute;right:10px;bottom:10px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(3,9,16,0.6)}
+
+    .name{font-size:20px;font-weight:700;margin-top:6px}
+    .title{font-size:13px;color:var(--muted);letter-spacing:1px}
+
+    .meta{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+    .stat{display:flex;justify-content:space-between;background:var(--glass);padding:10px;border-radius:10px}
+    .stat b{color:var(--accent)}
+
+    .btns{display:flex;gap:10px;margin-top:6px}
+    .btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--accent);cursor:pointer}
+
+    /* right panel */
+    .right{padding:28px 32px;position:relative}
+    .holo{
+      position:absolute;right:32px;top:32px;padding:12px 16px;border-radius:12px;background:linear-gradient(180deg, rgba(11,182,184,0.04), rgba(11,182,184,0.01));backdrop-filter:blur(4px);border:1px solid rgba(11,182,184,0.08);font-size:13px;color:var(--muted)}
+
+    h1{margin:0;font-size:26px}
+    p.lead{color:var(--muted);margin-top:10px;line-height:1.5}
+
+    .bio{margin-top:18px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+    .card-small{background:var(--panel);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+
+    .timeline{margin-top:14px}
+    .timeline .item{padding:10px;border-left:2px solid rgba(11,182,184,0.08);margin-left:8px;margin-bottom:10px}
+    .timeline .item b{display:block}
+
+    /* console */
+    .console{margin-top:18px;background:linear-gradient(180deg, rgba(3,9,16,0.4), rgba(3,9,16,0.2));padding:12px;border-radius:10px;border:1px solid rgba(11,182,184,0.06)}
+    .console pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--accent-2);max-height:160px;overflow:auto}
+
+    /* starfield */
+    .stars{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:0}
+
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr;}
+      .holo{display:none}
+      .avatar{width:160px;height:160px}
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true">
+    <canvas id="starfield"></canvas>
+  </div>
+
+  <div class="wrap">
+    <div class="card" role="region" aria-label="Starfleet profile card">
+      <div class="left">
+        <div class="avatar">
+          <!-- Replace photo.jpg with your photo (recommended 1200x1200) -->
+          <img src="mfundo-msibi.jpg" alt="Mfundo Msibi portrait" id="portrait" onerror="this.style.opacity=0.7;this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"600\" height=\"600\"><rect width=\"100%\" height=\"100%\" fill=\"%23012a2f\"/></svg>'"/>
+          <div class="insignia" title="Starfleet Science Division">
+            <!-- simple insignia -->
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L15 11L12 22L9 11L12 2Z" fill="white" opacity="0.92"/>
+              <circle cx="12" cy="11" r="2" fill="var(--accent)"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="name">Mfundo Msibi</div>
+        <div class="title">Starfleet Science Officer — 32nd Century (Discovery-era)</div>
+
+        <div class="meta">
+          <div class="stat"><span>Rank</span><b>Lieutenant Commander</b></div>
+          <div class="stat"><span>Department</span><b>Science & Exobiology</b></div>
+          <div class="stat"><span>Ship</span><b>USS Sovereign (Experimental)</b></div>
+        </div>
+
+        <div class="btns">
+          <button class="btn" onclick="toggleHolo()">Toggle Hologram</button>
+          <button class="btn" onclick="downloadCard()">Download PNG</button>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="holo" id="holo">Status: <strong style="color:var(--accent)">Online</strong> • Env Sync: Good</div>
+        <h1>Lieutenant Commander Mfundo Msibi</h1>
+        <p class="lead">Science Officer specialized in xenobiology, stellar cartography, and experimental propulsion research. Operates with curiosity, rigour, and a strong dedication to crew safety and first-contact protocols.</p>
+
+        <div class="bio">
+          <strong>Biography</strong>
+          <p style="margin-top:8px;color:var(--muted)">Raised in the Solarian Cluster, Officer Msibi graduated top of his class at Starfleet Academy (Class of 3178) with honours in Exobiology and Astrophysics. Known for calm analytical thinking on away missions and a love for mentoring cadets.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card-small">
+            <strong>Key Skills</strong>
+            <ul style="margin:8px 0 0 18px;color:var(--muted)">
+              <li>Bio-specimen analysis</li>
+              <li>Stellar anomaly mapping</li>
+              <li>Quantum sensor diagnostics</li>
+              <li>First contact & xenolinguistics</li>
+            </ul>
+          </div>
+
+          <div class="card-small">
+            <strong>Certifications</strong>
+            <div style="color:var(--muted);margin-top:8px">Level IV Biohazard Handling • Subspace Signal Interpretation • Starfleet Commander’s Commendation</div>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <strong>Service Timeline</strong>
+          <div class="item"><b>3196</b> — Assigned to USS Horizon, deep-space research ops</div>
+          <div class="item"><b>3204</b> — Lead scientist on K-17 biosurvey mission</div>
+          <div class="item"><b>3218</b> — Promoted to Lieutenant Commander; XO research initiatives</div>
+        </div>
+
+        <div class="console" aria-live="polite">
+          <strong>Science Console</strong>
+          <pre id="consoleLog">Initializing science suite...
+— Scanning local stellar object: Tau-9
+— Bio-matrix stable: 0.98
+— Shield interference: minimal
+— Holographic core: nominal
+</pre>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // starfield canvas
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let w = canvas.width = innerWidth;
+    let h = canvas.height = innerHeight;
+    const stars = [];
+    for(let i=0;i<250;i++){
+      stars.push({x:Math.random()*w,y:Math.random()*h,z:Math.random()*1.2+0.2,r:Math.random()*1.4});
+    }
+    function loop(){
+      ctx.clearRect(0,0,w,h);
+      for(const s of stars){
+        s.x -= 0.3*s.z;
+        if(s.x<0) s.x=w;
+        const size = s.r*s.z;
+        ctx.fillStyle = `rgba(173,216,230,${0.3 + 0.7*(s.z/1.5)})`;
+        ctx.fillRect(s.x,s.y,size,size);
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+    window.addEventListener('resize', ()=>{w=canvas.width=innerWidth;h=canvas.height=innerHeight});
+
+    // hologram toggle and console simulation
+    let holoOn=true;
+    function toggleHolo(){
+      holoOn=!holoOn;document.getElementById('holo').style.display=holoOn?'block':'none';
+      logToConsole(`Hologram ${holoOn? 'activated':'deactivated'}`);
+    }
+
+    function logToConsole(text){
+      const el = document.getElementById('consoleLog');
+      const time = new Date().toLocaleTimeString();
+      el.textContent += `\n[${time}] ${text}`;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    // small simulated sensor updates
+    setInterval(()=>{
+      const values = [
+        'Local bioscan nominal',
+        'Subspace carrier stable',
+        'Quantum sensor calibrated',
+        'Isotope reading: within limits',
+        'Probe deployment ready'
+      ];
+      const pick = values[Math.floor(Math.random()*values.length)];
+      logToConsole(pick);
+    },5200);
+
+    // download a simple PNG snapshot of the card
+    async function downloadCard(){
+      const card = document.querySelector('.card');
+      // simple html2canvas-lite approach using SVG foreignObject
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'><foreignObject width='100%' height='100%'>${new XMLSerializer().serializeToString(card)}</foreignObject></svg>`;
+      const blob = new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');a.href=url;a.download='mfundo_msibi_profile.svg';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+    }
+
+    // small accessibility: focusable buttons
+    document.querySelectorAll('.btn').forEach(b=>b.setAttribute('tabindex',0));
+
+    // pre-populate with a friendly greeting
+    setTimeout(()=>logToConsole('Welcome, Lt. Cmdr. Msibi — science suite online.'),1000);
+  </script>
+</body>
+</html>
